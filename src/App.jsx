@@ -6,6 +6,7 @@ import PromiseStrip from './components/PromiseStrip'
 import ProductCard from './components/ProductCard'
 import QuickViewModal from './components/QuickViewModal'
 import Footer from './components/Footer'
+import BrowsePage from './pages/BrowsePage'
 
 export default function App() {
   const [page, setPage] = useState('home')
@@ -29,7 +30,7 @@ export default function App() {
       <Navbar page={page} onNavigate={navigate} cartCount={cart.length} />
 
       <main>
-        {page === 'home' ? (
+        {page === 'home' && (
           <>
             <Hero onShop={() => navigate('browse')} onAbout={() => navigate('about')} />
             <PromiseStrip />
@@ -43,10 +44,14 @@ export default function App() {
               </div>
             </section>
           </>
-        ) : (
+        )}
+
+        {page === 'browse' && <BrowsePage onQuickView={setQuickView} onAdd={addToCart} />}
+
+        {(page === 'account' || page === 'about' || page === 'cart') && (
           <section className="px-6 py-20 md:px-12 lg:px-20">
-            <h1 className="text-[40px] md:text-6xl">{page}</h1>
-            <p className="mt-4 text-muted">This page is coming in Part 3.</p>
+            <h1 className="text-[40px] capitalize md:text-6xl">{page}</h1>
+            <p className="mt-4 text-muted">This page is coming next.</p>
           </section>
         )}
       </main>
