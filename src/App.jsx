@@ -7,6 +7,7 @@ import ProductCard from './components/ProductCard'
 import QuickViewModal from './components/QuickViewModal'
 import Footer from './components/Footer'
 import BrowsePage from './pages/BrowsePage'
+import CartPage from './pages/CartPage'
 
 export default function App() {
   const [page, setPage] = useState('home')
@@ -24,6 +25,12 @@ export default function App() {
       current.some((item) => item.id === product.id) ? current : [...current, product]
     )
   }
+
+  const removeFromCart = (id) => {
+    setCart((current) => current.filter((item) => item.id !== id))
+  }
+
+  const clearCart = () => setCart([])
 
   return (
     <div className="min-h-screen bg-parchment">
@@ -48,7 +55,16 @@ export default function App() {
 
         {page === 'browse' && <BrowsePage onQuickView={setQuickView} onAdd={addToCart} />}
 
-        {(page === 'account' || page === 'about' || page === 'cart') && (
+        {page === 'cart' && (
+          <CartPage
+            cart={cart}
+            onRemove={removeFromCart}
+            onNavigate={navigate}
+            onOrderPlaced={clearCart}
+          />
+        )}
+
+        {(page === 'account' || page === 'about') && (
           <section className="px-6 py-20 md:px-12 lg:px-20">
             <h1 className="text-[40px] capitalize md:text-6xl">{page}</h1>
             <p className="mt-4 text-muted">This page is coming next.</p>
