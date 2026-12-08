@@ -4,9 +4,9 @@ import FilterPanel from '../components/FilterPanel'
 import ProductCard from '../components/ProductCard'
 import ConditionGuide from '../components/ConditionGuide'
 
-export default function BrowsePage({ onQuickView, onAdd, wishlist, onToggleWish }) {
+export default function BrowsePage({ initialCategory = 'all', onQuickView, onAdd, wishlist, onToggleWish }) {
   const [search, setSearch] = useState('')
-  const [category, setCategory] = useState('all')
+  const [category, setCategory] = useState(initialCategory)
   const [selectedEras, setSelectedEras] = useState([])
   const [selectedConditions, setSelectedConditions] = useState([])
   const [sort, setSort] = useState('featured')

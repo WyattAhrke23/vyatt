@@ -10,17 +10,28 @@ import BrowsePage from './pages/BrowsePage'
 import CartPage from './pages/CartPage'
 import AccountPage from './pages/AccountPage'
 import AboutPage from './pages/AboutPage'
+import ConditionGuide from './components/ConditionGuide'
+import CategoryLinks from './components/CategoryLinks'
+import TrustSection from './components/TrustSection'
+import StorySection from './components/StorySection'
 
 export default function App() {
   const [page, setPage] = useState('home')
   const [cart, setCart] = useState([])
   const [wishlist, setWishlist] = useState([3, 4, 6])
   const [quickView, setQuickView] = useState(null)
+  const [browseCategory, setBrowseCategory] = useState('all')
 
   const navigate = (id) => {
-    setPage(id)
-    window.scrollTo({ top: 0 })
-  }
+  if (id === 'browse') setBrowseCategory('all')
+  setPage(id)
+  window.scrollTo({ top: 0 })
+}
+
+  const openCategory = (id) => {
+    navigate('browse')
+    setBrowseCategory(id)
+}
 
   // every pair is one of a kind, so it can only be in the cart once
   const addToCart = (product) => {
@@ -47,36 +58,42 @@ export default function App() {
 
       <main>
         {page === 'home' && (
-          <>
-            <Hero onShop={() => navigate('browse')} onAbout={() => navigate('about')} />
-            <PromiseStrip />
-            <section className="px-6 py-20 md:px-12 lg:px-20">
-              <small>Fresh from the archive</small>
-              <h2 className="mb-12 mt-3 text-[34px] md:text-[42px]">Chosen for their character.</h2>
-              <div className="grid gap-x-7 gap-y-11 md:grid-cols-2 lg:grid-cols-4">
-                {products.slice(0, 4).map((p) => (
-                  <ProductCard
-                    key={p.id}
-                    product={p}
-                    onQuickView={setQuickView}
-                    onAdd={addToCart}
-                    wished={wishlist.includes(p.id)}
-                    onToggleWish={toggleWish}
-                  />
-                ))}
-              </div>
-            </section>
-          </>
-        )}
-
-        {page === 'browse' && (
-          <BrowsePage
+  <>
+    <Hero onShop={() => navigate('browse')} onAbout={() => navigate('about')} />
+    <PromiseStrip />
+    <section className="px-6 py-20 md:px-12 lg:px-20">
+      <small>Fresh from the archive</small>
+      <h2 className="mb-12 mt-3 text-[34px] md:text-[42px]">Chosen for their character.</h2>
+      <div className="grid gap-x-7 gap-y-11 md:grid-cols-2 lg:grid-cols-4">
+        {products.slice(0, 4).map((p) => (
+          <ProductCard
+            key={p.id}
+            product={p}
             onQuickView={setQuickView}
             onAdd={addToCart}
-            wishlist={wishlist}
+            wished={wishlist.includes(p.id)}
             onToggleWish={toggleWish}
           />
-        )}
+        ))}
+      </div>
+      <ConditionGuide />
+      <CategoryLinks onPick={openCategory} />
+    </section>
+    <TrustSection onAbout={() => navigate('about')} />
+    <StorySection onAbout={() => navigate('about')} />
+  </>
+)}
+
+        {page === 'browse' && (
+  <BrowsePage
+    key={browseCategory}
+    initialCategory={browseCategory}
+    onQuickView={setQuickView}
+    onAdd={addToCart}
+    wishlist={wishlist}
+    onToggleWish={toggleWish}
+  />
+)}
 
         {page === 'cart' && (
           <CartPage
