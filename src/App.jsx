@@ -8,10 +8,13 @@ import QuickViewModal from './components/QuickViewModal'
 import Footer from './components/Footer'
 import BrowsePage from './pages/BrowsePage'
 import CartPage from './pages/CartPage'
+import AccountPage from './pages/AccountPage'
+import AboutPage from './pages/AboutPage'
 
 export default function App() {
   const [page, setPage] = useState('home')
   const [cart, setCart] = useState([])
+  const [wishlist, setWishlist] = useState([3, 4, 6])
   const [quickView, setQuickView] = useState(null)
 
   const navigate = (id) => {
@@ -32,6 +35,12 @@ export default function App() {
 
   const clearCart = () => setCart([])
 
+  const toggleWish = (id) => {
+    setWishlist((current) =>
+      current.includes(id) ? current.filter((w) => w !== id) : [...current, id]
+    )
+  }
+
   return (
     <div className="min-h-screen bg-parchment">
       <Navbar page={page} onNavigate={navigate} cartCount={cart.length} />
@@ -46,14 +55,28 @@ export default function App() {
               <h2 className="mb-12 mt-3 text-[34px] md:text-[42px]">Chosen for their character.</h2>
               <div className="grid gap-x-7 gap-y-11 md:grid-cols-2 lg:grid-cols-4">
                 {products.slice(0, 4).map((p) => (
-                  <ProductCard key={p.id} product={p} onQuickView={setQuickView} onAdd={addToCart} />
+                  <ProductCard
+                    key={p.id}
+                    product={p}
+                    onQuickView={setQuickView}
+                    onAdd={addToCart}
+                    wished={wishlist.includes(p.id)}
+                    onToggleWish={toggleWish}
+                  />
                 ))}
               </div>
             </section>
           </>
         )}
 
-        {page === 'browse' && <BrowsePage onQuickView={setQuickView} onAdd={addToCart} />}
+        {page === 'browse' && (
+          <BrowsePage
+            onQuickView={setQuickView}
+            onAdd={addToCart}
+            wishlist={wishlist}
+            onToggleWish={toggleWish}
+          />
+        )}
 
         {page === 'cart' && (
           <CartPage
@@ -64,12 +87,17 @@ export default function App() {
           />
         )}
 
-        {(page === 'account' || page === 'about') && (
-          <section className="px-6 py-20 md:px-12 lg:px-20">
-            <h1 className="text-[40px] capitalize md:text-6xl">{page}</h1>
-            <p className="mt-4 text-muted">This page is coming next.</p>
-          </section>
+        {page === 'account' && (
+          <AccountPage
+            wishlist={wishlist}
+            onToggleWish={toggleWish}
+            onAdd={addToCart}
+            onQuickView={setQuickView}
+            onNavigate={navigate}
+          />
         )}
+
+        {page === 'about' && <AboutPage onNavigate={navigate} />}
       </main>
 
       <Footer onNavigate={navigate} />

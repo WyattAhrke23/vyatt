@@ -1,8 +1,24 @@
-export default function ProductCard({ product, onQuickView, onAdd }) {
+export default function ProductCard({
+  product,
+  onQuickView,
+  onAdd,
+  wished = false,
+  onToggleWish = () => {},
+}) {
   const { name, origin, era, size, price, condition, bg, image } = product
 
   return (
-    <article className="min-w-0">
+    <article className="relative min-w-0">
+      <button
+        type="button"
+        onClick={() => onToggleWish(product.id)}
+        aria-pressed={wished}
+        aria-label={wished ? `Remove ${name} from wishlist` : `Save ${name} to wishlist`}
+        className="absolute right-2.5 top-2.5 z-10 grid h-8 w-8 cursor-pointer place-items-center rounded-full bg-cream/90 text-base text-oxblood transition hover:scale-110"
+      >
+        {wished ? '♥' : '♡'}
+      </button>
+
       <button
         type="button"
         onClick={() => onQuickView(product)}

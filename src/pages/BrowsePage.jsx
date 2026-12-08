@@ -4,9 +4,9 @@ import FilterPanel from '../components/FilterPanel'
 import ProductCard from '../components/ProductCard'
 import ConditionGuide from '../components/ConditionGuide'
 
-export default function BrowsePage({ initialCategory = 'all', onQuickView, onAdd }) {
+export default function BrowsePage({ onQuickView, onAdd, wishlist, onToggleWish }) {
   const [search, setSearch] = useState('')
-  const [category, setCategory] = useState(initialCategory)
+  const [category, setCategory] = useState('all')
   const [selectedEras, setSelectedEras] = useState([])
   const [selectedConditions, setSelectedConditions] = useState([])
   const [sort, setSort] = useState('featured')
@@ -93,7 +93,8 @@ export default function BrowsePage({ initialCategory = 'all', onQuickView, onAdd
           ) : (
             <div className="grid gap-x-7 gap-y-11 md:grid-cols-2 lg:grid-cols-3">
               {visible.map((p) => (
-                <ProductCard key={p.id} product={p} onQuickView={onQuickView} onAdd={onAdd} />
+               <ProductCard key={p.id} product={p} onQuickView={onQuickView} onAdd={onAdd} wished={wishlist.includes(p.id)} onToggleWish={onToggleWish}
+/>
               ))}
             </div>
           )}
