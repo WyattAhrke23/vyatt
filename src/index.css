@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #efe3ce;
+  --color-ink: #3a2a1e;
+  --color-oxblood: #8c1f28;
+  --color-copper: #b0774a;
+  --color-olive: #4b5842;
+  --color-cream: #f7f0e3;
+  --color-sand: #e3d3b9;
+  --color-line: #cdbea7;
+  --color-muted: #776653;
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "Libre Baskerville", serif;
+  --font-accent: "Cormorant Garamond", serif;
+
+  --breakpoint-md: 760px;
+  --breakpoint-lg: 1000px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-parchment text-ink font-body text-base leading-normal;
+    min-width: 320px;
+  }
+  h1, h2, h3 { @apply font-display font-normal; }
+  em { @apply font-accent italic text-copper; }
+  small { @apply text-[10px] uppercase text-olive; }
+}
